@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    
+    <filter id="grain_vh_1280" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feComponentTransfer in="gray" result="soft">
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="soft" mode="screen"/>
+    </filter>
+    <filter id="blur_lg_vh_1280"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="blur_md_vh_1280"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur_sm_vh_1280"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="glow_vh_1280">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+    
+        <radialGradient id="vig_vh_1280" cx="55%" cy="46%" r="72%">
+          <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#02040a" stop-opacity="0.72"/>
+        </radialGradient>
+    
+    <linearGradient id="sky_vh_1280" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e1042"/>
+      <stop offset="38%" stop-color="#9d174d"/>
+      <stop offset="68%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+    <linearGradient id="sea_vh_1280" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="40%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    
+  </defs>
+  <g filter="url(#grain_vh_1280)">
+    
+    <rect width="1280" height="720" fill="url(#sky_vh_1280)"/>
+    <circle cx="844.8" cy="403.2" r="129.6" fill="#fef08a" opacity="0.92" filter="url(#blur_sm_vh_1280)"/>
+    <circle cx="844.8" cy="403.2" r="100.8" fill="#fffbeb"/>
+    <rect x="0" y="417.6" width="1280" height="302.4" fill="url(#sea_vh_1280)"/>
+    <g opacity="0.72">
+      <rect x="715.2" y="432.0" width="259.2" height="4" rx="2" fill="#fde68a" opacity="0.80"/><rect x="722.4" y="450.0" width="244.8" height="4" rx="2" fill="#fde68a" opacity="0.74"/><rect x="729.6" y="468.0" width="230.4" height="4" rx="2" fill="#fde68a" opacity="0.68"/><rect x="736.8" y="486.0" width="216.0" height="4" rx="2" fill="#fde68a" opacity="0.62"/><rect x="744.0" y="504.0" width="201.6" height="4" rx="2" fill="#fde68a" opacity="0.56"/><rect x="751.2" y="522.0" width="187.2" height="4" rx="2" fill="#fde68a" opacity="0.50"/><rect x="758.4" y="540.0" width="172.8" height="4" rx="2" fill="#fde68a" opacity="0.44"/><rect x="765.6" y="558.0" width="158.4" height="4" rx="2" fill="#fde68a" opacity="0.38"/><rect x="772.8" y="576.0" width="144.0" height="4" rx="2" fill="#fde68a" opacity="0.32"/><rect x="780.0" y="594.0" width="129.6" height="4" rx="2" fill="#fde68a" opacity="0.26"/>
+    </g>
+    <!-- distant headland -->
+    <path d="M 0 417.6 Q 281.6 331.2 563.2 417.6 Z" fill="#2e1036"/>
+    <!-- foreground cliff terrace -->
+    <path d="M 0 619.2 Q 576.0 489.6 1280 576.0 L 1280 720 L 0 720 Z" fill="#14071e"/>
+    <!-- couple silhouette -->
+    <g transform="translate(716.8,532.8) scale(1.08)" fill="#0d0414">
+      <circle cx="-12" cy="-28" r="9"/>
+      <path d="M -24 58 L -20 -12 Q -12 -22 -4 -12 L -2 58 Z"/>
+      <circle cx="14" cy="-24" r="8.5"/>
+      <path d="M 2 58 L 6 -10 Q 14 -18 22 -10 L 28 58 Z"/>
+    </g>
+    <!-- palm silhouettes -->
+    <g stroke="#0d0414" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M 179.2 662.4 Q 230.4 388.8 307.2 216.0"/>
+      <path d="M 307.2 216.0 Q 153.6 187.2 76.8 273.6" stroke-width="4"/>
+      <path d="M 307.2 216.0 Q 409.6 158.4 512.0 230.4" stroke-width="4"/>
+    </g>
+    
+  </g>
+  <rect width="1280" height="720" fill="url(#vig_vh_1280)"/>
+</svg>

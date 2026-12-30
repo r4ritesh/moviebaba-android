@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="MovieBaba — Stream blockbuster movies, original series, and download titles in 4K UHD for offline viewing." />
+  <meta name="theme-color" content="#060912" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MovieBaba" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <title>MovieBaba — Watch &amp; Download Movies in 4K</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f80ff'/%3E%3Cstop offset='1' stop-color='%23ff2a55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Cpath d='M22 16l26 16-26 16V16z' fill='url(%23g)'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Ambient Background Aura -->
+  <div class="ambient-glow ambient-glow-left" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-right" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="#home" class="brand" id="brandHome" aria-label="MovieBaba Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#2f80ff" />
+                <stop offset="100%" stop-color="#ff2a55" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)" fill-opacity="0.18" />
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.25" stroke="url(#logoGrad)" stroke-opacity="0.55" stroke-width="1.5" />
+            <path d="M13 10.5L26 18L13 25.5V10.5Z" fill="url(#logoGrad)" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">Movie<span>Baba</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <button class="nav-link active" data-route="home">Home</button>
+        <button class="nav-link" data-route="movies">Movies</button>
+        <button class="nav-link" data-route="series">Series</button>
+        <button class="nav-link" data-route="trending">Trending</button>
+        <button class="nav-link" data-route="mylist">My List <span class="nav-badge hidden" id="myListBadge">0</span></button>
+        <button class="nav-link" data-route="downloads">Downloads <span class="nav-badge accent hidden" id="downloadsBadge">0</span></button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <!-- Expanding Search -->
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn search-toggle" id="searchToggle" aria-label="Search titles (press /)" title="Search ( / )">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+        </button>
+        <input type="search" id="searchInput" class="search-input" placeholder="Movies, series, genres, cast..." autocomplete="off" aria-label="Search movies and series" />
+        <button class="search-clear hidden" id="searchClear" aria-label="Clear search">&times;</button>
+      </div>
+
+      <!-- Notifications -->
+      <div class="dropdown-wrap">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+        <div class="dropdown-menu notif-menu hidden" id="notifMenu" role="menu">
+          <div class="dropdown-header">
+            <span>Updates &amp; Drops</span>
+            <button class="text-btn" id="markReadBtn">Mark read</button>
+          </div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+
+      <!-- Profile Switcher -->
+      <div class="dropdown-wrap">
+        <button class="profile-btn" id="profileBtn" aria-label="Switch profile" title="Switch Profile">
+          <span class="profile-avatar" id="currentAvatar">R</span>
+          <svg class="chevron-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="dropdown-menu profile-menu hidden" id="profileMenu" role="menu">
+          <div class="dropdown-header">
+            <span>Switch Profile</span>
+          </div>
+          <div id="profileList"></div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" data-route-jump="downloads">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Manage Downloads
+          </button>
+          <button class="dropdown-item" data-route-jump="mylist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            My Watchlist
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Region -->
+  <main id="appMain" class="app-main" tabindex="-1"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">Movie<span>Baba</span></span>
+        <p>Your next-gen cinema hub for streaming 4K movies, binge-worthy series, and instant offline downloads.</p>
+        <div class="footer-note">Features Blender Foundation open-license films alongside original preview showcases.</div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Explore</h4>
+          <button data-route-jump="home">Home</button>
+          <button data-route-jump="movies">Movies</button>
+          <button data-route-jump="series">Web Series</button>
+          <button data-route-jump="trending">Top 10 Trending</button>
+        </div>
+        <div>
+          <h4>Your Library</h4>
+          <button data-route-jump="mylist">My Watchlist</button>
+          <button data-route-jump="downloads">Offline Downloads</button>
+          <button data-action="open-search">Search Catalog</button>
+        </div>
+        <div>
+          <h4>Experience</h4>
+          <span>4K Ultra HD &amp; HDR10</span>
+          <span>Dolby Atmos Spatial Audio</span>
+          <span>Offline Quality Selector</span>
+          <span>Kids Safe Mode</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MovieBaba Streaming. Built as an interactive demo platform.</span>
+      <span class="shortcut-hints">Shortcuts: <kbd>/</kbd> Search &middot; <kbd>Space</kbd> Play/Pause &middot; <kbd>F</kbd> Fullscreen &middot; <kbd>Esc</kbd> Close</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <button class="mob-btn active" data-route="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="mob-btn" data-route="movies">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+      <span>Movies</span>
+    </button>
+    <button class="mob-btn" data-route="series">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+      <span>Series</span>
+    </button>
+    <button class="mob-btn" data-route="mylist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>My List</span>
+    </button>
+    <button class="mob-btn" data-route="downloads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Downloads</span>
+      <span class="mob-badge hidden" id="mobDownloadsBadge">0</span>
+    </button>
+  </nav>
+
+  <!-- Title Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card detail-modal" id="detailCard">
+      <button class="modal-close" id="detailClose" aria-label="Close details">&times;</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Download Quality Picker Modal -->
+  <div class="modal-backdrop hidden" id="qualityModal" role="dialog" aria-modal="true" aria-labelledby="qualityModalTitle">
+    <div class="modal-card quality-modal">
+      <button class="modal-close" id="qualityClose" aria-label="Close download options">&times;</button>
+      <div id="qualityContent"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Custom Cinema Video Player -->
+  <div class="player-overlay hidden" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Video Player">
+    <div class="player-stage" id="playerStage">
+      <video id="videoEl" class="player-media" playsinline crossorigin="anonymous"></video>
+      <canvas id="cinemaCanvas" class="player-media hidden" width="1280" height="720"></canvas>
+
+      <!-- Subtle film letterbox & top/bottom control scrims -->
+      <div class="player-scrim-top"></div>
+      <div class="player-scrim-bottom"></div>
+
+      <!-- Center feedback pulse icon -->
+      <div class="player-pulse hidden" id="playerPulse"></div>
+
+      <!-- Live Subtitles Overlay -->
+      <div class="player-captions hidden" id="playerCaptions"></div>
+
+      <!-- Top Bar -->
+      <div class="player-topbar" id="playerTopbar">
+        <button class="player-back" id="playerClose" aria-label="Back to browse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="player-title-meta">
+          <h2 id="playerTitle">Movie Title</h2>
+          <p id="playerSubtitle">2026 &middot; 4K UHD &middot; Dolby Atmos</p>
+        </div>
+        <div class="player-top-actions">
+          <span class="stream-mode-pill" id="streamModePill" title="Playback source">HD STREAM</span>
+          <button class="player-chip-btn" id="playerSourceToggle" title="Toggle between network stream and offline cinema preview">Switch Mode</button>
+        </div>
+      </div>
+
+      <!-- Skip Intro Floating Pill -->
+      <button class="skip-intro-btn hidden" id="skipIntroBtn">Skip Intro &rsaquo;</button>
+
+      <!-- Next Episode Floating Pill -->
+      <button class="next-ep-btn hidden" id="nextEpBtn">Next Episode &rsaquo;</button>
+
+      <!-- Loading Spinner -->
+      <div class="player-loader hidden" id="playerLoader">
+        <div class="spinner"></div>
+        <span id="playerLoaderText">Buffering stream&hellip;</span>
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="player-controls" id="playerControls">
+        <div class="progress-track" id="progressTrack" role="slider" aria-label="Seek timeline" tabindex="0">
+          <div class="progress-buffered" id="progressBuffered"></div>
+          <div class="progress-filled" id="progressFilled"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+          <div class="progress-tooltip hidden" id="progressTooltip">0:00</div>
+        </div>
+
+        <div class="controls-row">
+          <div class="controls-left">
+            <button class="ctrl-btn" id="playPauseBtn" aria-label="Play or Pause (Space)">
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <button class="ctrl-btn" id="rewindBtn" aria-label="Back 10 seconds" title="Back 10s (←)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg>
+            </button>
+            <button class="ctrl-btn" id="forwardBtn" aria-label="Forward 10 seconds" title="Forward 10s (→)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 17l5-5-5-5"/><path d="M6 17l5-5-5-5"/></svg>
+            </button>
+
+            <div class="volume-group">
+              <button class="ctrl-btn" id="muteBtn" aria-label="Mute or Unmute (M)">
+                <svg id="volHighIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <svg id="volMuteIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              </button>
+              <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+            </div>
+
+            <span class="time-display"><span id="currentTime">0:00</span> / <span id="durationTime">0:00</span></span>
+          </div>
+
+          <div class="controls-right">
+            <button class="ctrl-btn" id="playerDownloadBtn" title="Download this title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+
+            <button class="ctrl-text-btn" id="captionBtn" title="Subtitles (C)">CC</button>
+
+            <select id="speedSelect" class="ctrl-select" aria-label="Playback speed" title="Playback Speed">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
+
+            <select id="qualitySelect" class="ctrl-select" aria-label="Streaming quality" title="Video Quality">
+              <option value="4K">4K UHD</option>
+              <option value="1080p" selected>1080p</option>
+              <option value="720p">720p HD</option>
+              <option value="480p">480p</option>
+            </select>
+
+            <button class="ctrl-btn" id="fullscreenBtn" aria-label="Toggle fullscreen (F)" title="Fullscreen (F)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
